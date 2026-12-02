@@ -25,9 +25,9 @@ declare const customThemeKey: "theme", themeReducer: import("redux").Reducer<imp
     };
     clearTheme: () => any;
 }, "theme">;
-declare const store: import("@reduxjs/toolkit/dist/configureStore").ToolkitStore<import("redux").CombinedState<{
+declare const store: import("@reduxjs/toolkit/dist/configureStore").ToolkitStore<import("redux").EmptyObject & {
     theme: import("./theme-manager/createThemeSlice").ThemeReducer;
-}>, import("redux").AnyAction, import("@reduxjs/toolkit").MiddlewareArray<[import("@reduxjs/toolkit").ThunkMiddleware<import("redux").CombinedState<{
+}, import("redux").AnyAction, import("@reduxjs/toolkit").MiddlewareArray<[import("@reduxjs/toolkit").ThunkMiddleware<import("redux").CombinedState<{
     theme: import("./theme-manager/createThemeSlice").ThemeReducer;
 }>, import("redux").AnyAction, undefined>]>>;
 export { customThemeKey, themeReducer, themeActions };
