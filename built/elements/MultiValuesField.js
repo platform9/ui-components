@@ -30,7 +30,7 @@ const react_1 = __importStar(require("react"));
 const withFormContext_1 = __importDefault(require("../components/validatedForm/withFormContext"));
 const styles_1 = require("@material-ui/styles");
 const FontAwesomeIcon_1 = __importDefault(require("../components/FontAwesomeIcon"));
-const uuid_1 = __importDefault(require("uuid"));
+const uuid_1 = require("uuid");
 const fp_1 = require("../utils/fp");
 const clsx_1 = __importDefault(require("clsx"));
 const Text_1 = __importDefault(require("./Text"));
@@ -84,12 +84,12 @@ const useStyles = (0, styles_1.makeStyles)((theme) => ({
         },
     },
 }));
-const createNewEntry = () => ({ id: uuid_1.default.v4(), value: '' });
+const createNewEntry = () => ({ id: (0, uuid_1.v4)(), value: '' });
 const getInitialEntries = (values) => {
     if ((0, fp_1.isNilOrEmpty)(values))
         return [createNewEntry()];
     return values.map((value) => ({
-        id: uuid_1.default.v4(),
+        id: (0, uuid_1.v4)(),
         value,
     }));
 };

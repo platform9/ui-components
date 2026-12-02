@@ -23,6 +23,10 @@
     "resolveJsonModule": true,
     "lib": ["esnext", "dom"],
     "types": [],
+    // Storybook 10 only exposes types via package "exports", which moduleResolution "node" can't read
+    "paths": {
+      "@storybook/react": ["node_modules/@storybook/react/dist/index.d.ts"]
+    },
   },
   "exclude": ["node_modules", "built", "**/*.test.ts", "**/*.test.tsx"],
   "include": ["src"]

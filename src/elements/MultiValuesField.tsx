@@ -3,7 +3,7 @@ import withFormContext from '../components/validatedForm/withFormContext'
 import { makeStyles } from '@material-ui/styles'
 import Theme from '../theme-manager/themes/model'
 import FontAwesomeIcon from '../components/FontAwesomeIcon'
-import uuid from 'uuid'
+import { v4 as uuidv4 } from 'uuid'
 import { isNilOrEmpty } from '../utils/fp'
 import clsx from 'clsx'
 import Text from './Text'
@@ -69,12 +69,12 @@ const useStyles = makeStyles<Theme, Partial<Props>>((theme) => ({
   },
 }))
 
-const createNewEntry = () => ({ id: uuid.v4(), value: '' })
+const createNewEntry = () => ({ id: uuidv4(), value: '' })
 
 const getInitialEntries = (values) => {
   if (isNilOrEmpty(values)) return [createNewEntry()]
   return values.map((value) => ({
-    id: uuid.v4(),
+    id: uuidv4(),
     value,
   }))
 }

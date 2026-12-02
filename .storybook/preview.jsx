@@ -5,15 +5,6 @@ import { Provider } from 'react-redux'
 import defaultTheme from './default-theme'
 import colors from '../src/theme-manager/themes/base/colors'
 import ThemeManager from '../src/theme-manager/ThemeManager'
-import {
-  Title,
-  Subtitle,
-  Description,
-  Primary,
-  ArgsTable,
-  Stories,
-  PRIMARY_STORY,
-} from '@storybook/addon-docs'
 import '../static/fontawesome/css/all.min.css'
 
 // Add portal roots if they don't exist
@@ -57,20 +48,13 @@ export const decorators = [
   ),
 ]
 
+// Generate a docs page for every component (Storybook 6 did this by default)
+export const tags = ['autodocs']
+
 export const parameters = {
   actions: { argTypesRegex: '^on[A-Z].*' },
   docs: {
     theme: defaultTheme,
-    page: () => (
-      <>
-        <Title />
-        <Subtitle />
-        <Description />
-        <Primary />
-        <ArgsTable story={PRIMARY_STORY} />
-        <Stories />
-      </>
-    ),
   },
   backgrounds: {
     default: 'light',
