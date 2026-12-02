@@ -1,7 +1,7 @@
 import React, { useEffect, useState, useCallback, useRef } from 'react'
 import Theme from '../theme-manager/themes/model'
 import AutocompleteBase from '../components/AutocompleteBase'
-import uuid from 'uuid'
+import { v4 as uuidv4 } from 'uuid'
 import { assoc, omit } from 'ramda'
 import { makeStyles } from '@material-ui/styles'
 import FontAwesomeIcon from '../components/FontAwesomeIcon'
@@ -154,7 +154,7 @@ const useStyles = makeStyles<Theme>((theme) => ({
   },
 }))
 
-const newEntry = () => ({ id: uuid.v4(), key: '', value: '' })
+const newEntry = () => ({ id: uuidv4(), key: '', value: '' })
 
 const initialEntry = newEntry()
 
@@ -163,7 +163,7 @@ const initialEntry = newEntry()
 // functionality if we delete anything in the middle of the array.
 // This forces us to inject an id field into every entry and then
 // filter it out before submitting. :(
-const addId = (entry) => ({ ...entry, id: uuid.v4() })
+const addId = (entry) => ({ ...entry, id: uuidv4() })
 
 const KeyValues = ({
   entries: incomingEntries,

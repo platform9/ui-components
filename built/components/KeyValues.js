@@ -28,7 +28,7 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
 Object.defineProperty(exports, "__esModule", { value: true });
 const react_1 = __importStar(require("react"));
 const AutocompleteBase_1 = __importDefault(require("../components/AutocompleteBase"));
-const uuid_1 = __importDefault(require("uuid"));
+const uuid_1 = require("uuid");
 const ramda_1 = require("ramda");
 const styles_1 = require("@material-ui/styles");
 const FontAwesomeIcon_1 = __importDefault(require("../components/FontAwesomeIcon"));
@@ -92,14 +92,14 @@ const useStyles = (0, styles_1.makeStyles)((theme) => ({
         fontWeight: 900,
     },
 }));
-const newEntry = () => ({ id: uuid_1.default.v4(), key: '', value: '' });
+const newEntry = () => ({ id: (0, uuid_1.v4)(), key: '', value: '' });
 const initialEntry = newEntry();
 // Unfortunately React forces us to use `key` for each item in an
 // array and we can't use the index because that will break
 // functionality if we delete anything in the middle of the array.
 // This forces us to inject an id field into every entry and then
 // filter it out before submitting. :(
-const addId = (entry) => (Object.assign(Object.assign({}, entry), { id: uuid_1.default.v4() }));
+const addId = (entry) => (Object.assign(Object.assign({}, entry), { id: (0, uuid_1.v4)() }));
 const KeyValues = ({ entries: incomingEntries, onChange, keySuggestions = undefined, valueSuggestions = undefined, blacklistedTags = [], addLabel = 'Add', keyLabel = 'Key', valueLabel = 'Value', allowMultipleValues = true, additionalFields = [], }) => {
     const classes = useStyles({});
     const initialEntriesLoaded = (0, react_1.useRef)(false);
